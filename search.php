@@ -34,4 +34,4 @@ if ($mode === 'search') {
 ?>
 </fieldset>
 <?php
-include 'footer.html';
+include 'footer.php';

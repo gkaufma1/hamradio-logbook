@@ -12,4 +12,4 @@ include 'menu.html';
         Soon
 </fieldset>
 <?php
-include 'footer.html';
+include 'footer.php';

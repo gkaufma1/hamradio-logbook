@@ -5,14 +5,7 @@ DATABASE=logbook
 DB_USER=logbook
 
 # Files the site needs. Older unused pages and the installer stay behind.
-FILES=(addQso.php config.php editForm.php favicon.ico footer.html functions.php
-    get_country_list.php get_freq.php header.php index.php login.php logout.php
-    main.php menu.html qso.php qsoHtmlTableHeader.php qsoTable.php search.php
-    stats.php style.css img js)
-
-# Starting bands and frequencies (MHz). Change them here if you like.
-BANDS="('2m','146.520'), ('10m','28.400'), ('15m','21.300'),
-    ('20m','14.200'), ('40m','7.200'), ('80m','3.800')"
+FILES=($(cat "$SOURCE/install/files.txt"))
 
 # Newer MariaDB versions name the client "mariadb", older ones "mysql".
 sql() {
@@ -38,7 +31,7 @@ trap 'echo "This step failed: $BASH_COMMAND" >&2' ERR
 check_files() {
     local file
     [ ! -e "$TARGET" ] || stop "$TARGET already exists."
-    for file in "${FILES[@]}" install/create_tables install/countries.sql; do
+    for file in "${FILES[@]}" install/create_tables install/countries.sql install/bands.sql; do
         [ -e "$SOURCE/$file" ] || stop "$SOURCE/$file is missing. Copy the whole folder again."
     done
 }
@@ -82,8 +75,8 @@ create_database() {
     # The sample login in create_tables is left out.
     grep -v '^INSERT INTO users' "$SOURCE/install/create_tables" | sql "$DATABASE"
     sql "$DATABASE" < "$SOURCE/install/countries.sql"
-    sql "$DATABASE" <<< "INSERT INTO bands (band, frequency) VALUES $BANDS;
-        INSERT INTO users (username, password) VALUES ('$username', '$password_md5');"
+    sql "$DATABASE" < "$SOURCE/install/bands.sql"
+    sql "$DATABASE" <<< "INSERT INTO users (username, password) VALUES ('$username', '$password_md5');"
 }
 
 # Copy the site and write the settings into its config.php.

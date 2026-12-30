@@ -25,6 +25,12 @@ tr.header {
     background-color : #306898;
 }
 
+p.about {
+    font: 11px sans-serif;
+    text-align: center;
+    color: #555;
+}
+
 /* contact table */
 
 tr.even {

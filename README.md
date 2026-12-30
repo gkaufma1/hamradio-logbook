@@ -1,45 +1,30 @@
-About this version
-==================
+Ham radio logbook
+=================
+
+A simple web logbook for ham radio contacts, written in PHP with a MySQL/MariaDB database.
 
 This is a modified version of [hamradio-logbook](https://github.com/mblankleder/hamradio-logbook)
-by mblankleder (CX6CAU), who wrote the original and no longer maintains it.
-The changes in this version:
+by Michel Blankleder (CX6CAU), who wrote the original. It has been changed since December 2026:
 
 - Runs on current PHP (7.2 and newer), using mysqli instead of the removed mysql functions.
 - Form input is passed to the database as query parameters, and output is escaped.
 - Pages that need a login no longer send their content to visitors who are not logged in.
-- Repeated page code moved into shared files.
+- Repeated page code moved into shared files, and unused files removed.
 - Database setup fixes: added the band frequency column and widened the mode column.
 - Added install scripts for Ubuntu, Debian, Raspberry Pi OS, Rocky Linux and relatives, and macOS.
 
-Still open: saving changes on the edit page, the stats page, and stronger password
-storage (passwords are plain MD5). Use it on a private network, not the public internet.
+Use it on a private network, not on the public internet.
 
-`logbook.php`, `logbook-new.php`, `editar.php`, `guardar.php`, `editQso.php`,
-`editQsoHtmlTableHeader.php` and `graphs.inc.php` are unchanged files from the
-original that this version does not use. `graphs.inc.php` is by Gerd Tentler and has its own terms.
+License
+-------
 
-The original README follows, with the install steps updated.
+GNU Affero General Public License v3.0, the same as the original. See [LICENSE](LICENSE).
 
-BIG FAT WARNING
-===============
+If you change the code and let other people use it, even only through a web server, you have to
+offer them your version's source code under the same license. The link at the bottom of each
+page does this: set `$source_url` in `config.php` to where your version can be downloaded.
 
-I don't maintain this code anymore. It has many security flaws.
-
-I left it here just in case someone finds it useful.
-
-Use it at your own risk.
-
-hamradio-logbook
-================
-
-Basic ham radio logbook
-
-For log my contacts, I made my own logbook. 
-It's writen in PHP and uses a MySQL database. 
-My motivation came since I couldn't find a simple logbook.
-
-Needs PHP 7.2 or newer with the mysqli extension (php-mysqlnd).
+js/jquery.js and js/jquery.autocomplete.js are by other authors, under the MIT and GPL licenses.
 
 Install
 -------

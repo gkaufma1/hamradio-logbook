@@ -13,4 +13,4 @@ include 'header.php';
 include 'menu.html';
 include 'addQso.php';
 include 'qso.php';
-include 'footer.html';
+include 'footer.php';

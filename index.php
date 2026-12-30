@@ -73,5 +73,5 @@ $searchString = $_POST['searchString'] ?? '';
             <?php endif ?>
         </fieldset>
     </form>
-</body>
-</html>
+<?php
+include 'footer.php';
