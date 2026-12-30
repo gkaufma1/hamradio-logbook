@@ -14,7 +14,7 @@ by Michel Blankleder (CX6CAU), who wrote the original. It has been changed since
 - Contacts can be edited and deleted, and power and finish time are stored.
 - Added the statistics page and a page to print the log.
 - Passwords are stored with PHP's password_hash instead of plain MD5.
-- Added install scripts for Ubuntu, Debian, Raspberry Pi OS, Rocky Linux and relatives, and macOS.
+- Added install scripts for Ubuntu, Debian, Raspberry Pi OS, Rocky Linux and relatives, macOS and Windows.
 
 Use it on a private network, not on the public internet.
 
@@ -43,12 +43,17 @@ the command for your system:
 
     bash install/install-mac.sh
 
+**Windows 10 or 11** (install [XAMPP](https://www.apachefriends.org) first)
+
+Unzip this folder on the PC, start Apache and MySQL in the XAMPP Control Panel, then double-click
+`install\install-windows.bat`.
+
 The Linux script has been used on Rocky Linux 8 and tested on Ubuntu 24.04. The others have not
 been tried on a real system yet, so please report any problem.
 
-The script asks for your callsign, a login and your server's name. It then installs Apache,
-PHP and MariaDB, creates the database and copies the site into the web folder. On Linux the
-logbook opens at http://yourserver/logbook/ and on a Mac at http://yourmac:8080/logbook/.
+The script asks for your callsign, a login and your server's name. On Linux and Mac it installs
+Apache, PHP and MariaDB. It then creates the database and copies the site into the web folder. The logbook
+opens at http://yourserver/logbook/, or on a Mac at http://yourmac:8080/logbook/.
 
 To do it by hand instead:
 
