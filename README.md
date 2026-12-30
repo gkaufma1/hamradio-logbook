@@ -10,7 +10,7 @@ The changes in this version:
 - Pages that need a login no longer send their content to visitors who are not logged in.
 - Repeated page code moved into shared files.
 - Database setup fixes: added the band frequency column and widened the mode column.
-- Added an install script for Rocky Linux and its relatives.
+- Added an install script for Ubuntu, Debian, Raspberry Pi OS, Rocky Linux and relatives.
 
 Still open: saving changes on the edit page, the stats page, and stronger password
 storage (passwords are plain MD5). Use it on a private network, not the public internet.
@@ -44,12 +44,20 @@ Needs PHP 7.2 or newer with the mysqli extension (php-mysqlnd).
 Install
 -------
 
-On Rocky Linux 8 or 9, or a relative such as AlmaLinux, copy this folder to the server (not into the web folder) and run:
+The install script works on:
+
+- Ubuntu, Debian and Raspberry Pi OS
+- Rocky Linux, AlmaLinux and Red Hat Enterprise Linux 8 or 9
+
+Copy this folder to the server (not into the web folder), open a terminal in it and run:
 
     sudo bash install/install.sh
 
-The script asks for your callsign, a login and your server's name. It installs what is needed, creates the database and copies the site to
-/var/www/html/logbook. To do it by hand instead:
+It is the same command on every system. The script asks for your callsign, a login and
+your server's name. It then installs Apache, PHP and MariaDB, creates the database and
+copies the site to /var/www/html/logbook.
+
+To do it by hand instead:
 
 1 - Create the database:
     mysql> create database logbook;
