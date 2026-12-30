@@ -12,7 +12,7 @@ $version = '0.2.0';
 
 // Where visitors can get the source code of this version. The license (AGPL-3.0)
 // requires this link, so if you change the code, point it to your own copy.
-$source_url = 'https://github.com/gkaufma1/hamradio-logbook/tree/modernize-php';
+$source_url = 'https://github.com/gkaufma1/hamradio-logbook';
 
 // Contacts are logged in UTC
 date_default_timezone_set('UTC');

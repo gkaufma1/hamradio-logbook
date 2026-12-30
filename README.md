@@ -43,6 +43,9 @@ the command for your system:
 
     bash install/install-mac.sh
 
+The Linux script has been used on Rocky Linux 8 and tested on Ubuntu 24.04. The others have not
+been tried on a real system yet, so please report any problem.
+
 The script asks for your callsign, a login and your server's name. It then installs Apache,
 PHP and MariaDB, creates the database and copies the site into the web folder. On Linux the
 logbook opens at http://yourserver/logbook/ and on a Mac at http://yourmac:8080/logbook/.
