@@ -10,7 +10,7 @@ The changes in this version:
 - Pages that need a login no longer send their content to visitors who are not logged in.
 - Repeated page code moved into shared files.
 - Database setup fixes: added the band frequency column and widened the mode column.
-- Added an install script for Ubuntu, Debian, Raspberry Pi OS, Rocky Linux and relatives.
+- Added install scripts for Ubuntu, Debian, Raspberry Pi OS, Rocky Linux and relatives, and macOS.
 
 Still open: saving changes on the edit page, the stats page, and stronger password
 storage (passwords are plain MD5). Use it on a private network, not the public internet.
@@ -44,18 +44,20 @@ Needs PHP 7.2 or newer with the mysqli extension (php-mysqlnd).
 Install
 -------
 
-The install script works on:
+Copy this folder to the server (not into the web folder), open a terminal in it and run
+the command for your system:
 
-- Ubuntu, Debian and Raspberry Pi OS
-- Rocky Linux, AlmaLinux and Red Hat Enterprise Linux 8 or 9
-
-Copy this folder to the server (not into the web folder), open a terminal in it and run:
+**Ubuntu, Debian, Raspberry Pi OS, or Rocky Linux, AlmaLinux and Red Hat 8 or 9**
 
     sudo bash install/install.sh
 
-It is the same command on every system. The script asks for your callsign, a login and
-your server's name. It then installs Apache, PHP and MariaDB, creates the database and
-copies the site to /var/www/html/logbook.
+**Mac** (install [Homebrew](https://brew.sh) first, and don't use sudo)
+
+    bash install/install-mac.sh
+
+The script asks for your callsign, a login and your server's name. It then installs Apache,
+PHP and MariaDB, creates the database and copies the site into the web folder. On Linux the
+logbook opens at http://yourserver/logbook/ and on a Mac at http://yourmac:8080/logbook/.
 
 To do it by hand instead:
 
