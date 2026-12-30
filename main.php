@@ -1,16 +1,16 @@
 <?php
+// QSO page: the form to add a contact and the list of latest contacts.
 
-session_start();
-if (!isset($_SESSION['username'])) {
-    header("Location: index.php");
+require 'functions.php';
+requireLogin();
+
+if (($_GET['mode'] ?? '') === 'add') {
+    addQso($_POST);
+    redirect('main.php');
 }
-ob_start();
-require "config.php";
-include "functions.php";
-include "header.php";
-include "menu.html";
-include "qso.php";
-qsoMode($_GET["mode"]);
-include "footer.html";
-ob_flush();
-?>
+
+include 'header.php';
+include 'menu.html';
+include 'addQso.php';
+include 'qso.php';
+include 'footer.html';

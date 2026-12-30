@@ -25,6 +25,20 @@ tr.header {
     background-color : #306898;
 }
 
+/* contact table */
+
+tr.even {
+    background-color: #f8f9ed;
+}
+
+tr.odd {
+    background-color: #EDF4F8;
+}
+
+td.notes {
+    width: 200px;
+}
+
 fieldset {
     padding: 1em;
     font:80%/1 sans-serif;

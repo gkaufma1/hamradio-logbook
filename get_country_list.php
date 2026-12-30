@@ -1,14 +1,13 @@
 <?php
+// Country names containing ?q=, one per line. Used by js/autocomplete.js.
 
-require_once "config.php";
-$q = strtolower($_GET["q"]);
-if (!$q)
-    return;
+require 'functions.php';
 
-$sql = "select DISTINCT short_name as name from countries where short_name LIKE '%$q%'";
-$rsd = mysql_query($sql);
-while ($rs = mysql_fetch_array($rsd)) {
-    $cname = $rs['name'];
-    echo "$cname\n";
+$q = strtolower($_GET['q'] ?? '');
+if (!$q) {
+    exit;
 }
-?>
+
+foreach (fetchColumn('SELECT DISTINCT short_name FROM countries WHERE short_name LIKE ?', ["%$q%"]) as $name) {
+    echo "$name\n";
+}

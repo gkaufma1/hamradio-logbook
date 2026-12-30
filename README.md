@@ -1,3 +1,26 @@
+About this version
+==================
+
+This is a modified version of [hamradio-logbook](https://github.com/mblankleder/hamradio-logbook)
+by mblankleder (CX6CAU), who wrote the original and no longer maintains it.
+The changes in this version:
+
+- Runs on current PHP (7.2 and newer), using mysqli instead of the removed mysql functions.
+- Form input is passed to the database as query parameters, and output is escaped.
+- Pages that need a login no longer send their content to visitors who are not logged in.
+- Repeated page code moved into shared files.
+- Database setup fixes: added the band frequency column and widened the mode column.
+- Added an install script for Rocky Linux and its relatives.
+
+Still open: saving changes on the edit page, the stats page, and stronger password
+storage (passwords are plain MD5). Use it on a private network, not the public internet.
+
+`logbook.php`, `logbook-new.php`, `editar.php`, `guardar.php`, `editQso.php`,
+`editQsoHtmlTableHeader.php` and `graphs.inc.php` are unchanged files from the
+original that this version does not use. `graphs.inc.php` is by Gerd Tentler and has its own terms.
+
+The original README follows, with the install steps updated.
+
 BIG FAT WARNING
 ===============
 
@@ -16,8 +39,17 @@ For log my contacts, I made my own logbook.
 It's writen in PHP and uses a MySQL database. 
 My motivation came since I couldn't find a simple logbook.
 
+Needs PHP 7.2 or newer with the mysqli extension (php-mysqlnd).
+
 Install
 -------
+
+On Rocky Linux 8 or 9, or a relative such as AlmaLinux, copy this folder to the server (not into the web folder) and run:
+
+    sudo bash install/install.sh
+
+The script asks for your callsign, a login and your server's name. It installs what is needed, creates the database and copies the site to
+/var/www/html/logbook. To do it by hand instead:
 
 1 - Create the database:
     mysql> create database logbook;
@@ -36,9 +68,7 @@ Install
 6 - Configure config.php files according to your needs.
 
 TODO
-- Sanitize user input in SQL queries using something similar to mysqli.real-escape-string
 - Fix update on search edit edit.
-- A better installer.
 - Stats.
 - Clean unused stuff.
 - Finish the project.

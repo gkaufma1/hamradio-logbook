@@ -1,18 +1,15 @@
 <?php
+// Statistics page (not written yet).
 
-session_start();
-if (!isset($_SESSION['username'])) {
-    header("Location: index.php");
-}
-require 'config.php';
-include "header.php";
-include "menu.html";
+require 'functions.php';
+requireLogin();
 
-echo "
+include 'header.php';
+include 'menu.html';
+?>
 <fieldset>
     <legend>Stats</legend>
         Soon
-</fieldset>";
-
-include "footer.html";
-?>
+</fieldset>
+<?php
+include 'footer.html';

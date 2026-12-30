@@ -1,31 +1,15 @@
-// country
-$().ready(function() {
-        $("#countryTerritory").autocomplete("../get_country_list.php", {
-            width: 260,
-            matchContains: true,
-            //mustMatch: true,
-            //minChars: 0,
-            //multiple: true,
-            //highlight: false,
-            //multipleSeparator: ",",
-            selectFirst: false
-        });
+// Suggest country names while typing in the Country/Territory box.
+$(function() {
+    $("#countryTerritory").autocomplete("get_country_list.php", {
+        width: 260,
+        matchContains: true,
+        selectFirst: false
+    });
 });
 
-// frecuency textfield
-function setFreq(str) {
-    if (window.XMLHttpRequest) {
-        // code for IE7+, Firefox, Chrome, Opera, Safari
-        xmlhttp=new XMLHttpRequest();
-    } else {
-        // code for IE6, IE5
-        xmlhttp=new ActiveXObject("Microsoft.XMLHTTP");
-    }
-    xmlhttp.onreadystatechange=function() {
-        if (xmlhttp.readyState==4 && xmlhttp.status==200) {
-            document.getElementById("txtFreq").value=xmlhttp.responseText;
-        }
-    }
-xmlhttp.open("GET","../get_freq.php?q="+str,true);
-xmlhttp.send();
+// Fill in the frequency when a band is chosen.
+function setFreq(band) {
+    $.get("get_freq.php", { q: band }, function(frequency) {
+        $("#txtFreq").val(frequency);
+    });
 }

@@ -1,24 +1,20 @@
 <?php
+// Settings for the logbook. This is the only file you need to edit.
 
-// personal stuff
+// Station
 $callsign = 'CX6CAU';
 
-// program behavior
-$latests_qsos = '10';
+// Number of contacts listed on the QSO page
+$latests_qsos = 10;
 
-// revision 
+// Version shown in the page title
 $version = '0.2.0';
 
-// date and time
+// Contacts are logged in UTC
 date_default_timezone_set('UTC');
-$today = date("Y-m-d");
-$time = date("H:i:s");
 
-// db
+// Database
 $host_name = 'localhost';
 $user_name = 'michel';
 $pass_word = 'testpass';
 $database_name = 'logbook';
-$dbh = mysql_connect($host_name, $user_name, $pass_word) or die('I cannot connect to the database because: ' . mysql_error());
-mysql_select_db($database_name);
-?>

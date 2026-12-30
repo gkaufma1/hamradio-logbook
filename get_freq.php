@@ -1,12 +1,11 @@
 <?php
+// Default frequency of the band given in ?q=. Used by js/autocomplete.js.
 
-include "config.php";
-$q = strtolower($_GET["q"]);
-if (!$q)
-    return;
-$sql = "SELECT frequency FROM bands where band='$q'";
-$result = mysql_query($sql);
-while ($row = mysql_fetch_array($result)) {
-    echo $row['frequency'];
+require 'functions.php';
+
+$q = strtolower($_GET['q'] ?? '');
+if (!$q) {
+    exit;
 }
-?>
+
+echo implode('', fetchColumn('SELECT frequency FROM bands WHERE band = ?', [$q]));
