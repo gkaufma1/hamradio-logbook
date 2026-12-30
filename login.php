@@ -6,18 +6,11 @@ require 'functions.php';
 $username = $_POST['username'] ?? '';
 $password = $_POST['password'] ?? '';
 
-if (empty($username) || empty($password)) {
-    redirect('index.php');
-}
-
-$users = fetchRows(
-    'SELECT user_id FROM users WHERE username = ? AND password = ?',
-    [$username, md5($password)]
-);
-if (!$users) {
+if (empty($username) || empty($password) || !checkPassword($username, $password)) {
     redirect('index.php');
 }
 
 session_start();
+session_regenerate_id(true);
 $_SESSION['username'] = $username;
 redirect('main.php');

@@ -5,7 +5,7 @@
     <th rowspan="2">Band</th>
     <th rowspan="2">Frequency<br />(Mhz)</th>
     <th rowspan="2">Mode</th>
-    <th rowspan="2">Power<br />(dBW)</th>
+    <th rowspan="2">Power<br />(W)</th>
     <th rowspan="2">Country/Territory</th>
     <th rowspan="2">Station<br />Called/Worked</th>
     <th rowspan="2">Operator</th>

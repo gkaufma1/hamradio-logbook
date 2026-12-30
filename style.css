@@ -31,6 +31,18 @@ p.about {
     color: #555;
 }
 
+table.stats {
+    display: inline-table;
+    vertical-align: top;
+    margin-right: 2em;
+}
+
+@media print {
+    .screen-only, p.about {
+        display: none;
+    }
+}
+
 /* contact table */
 
 tr.even {

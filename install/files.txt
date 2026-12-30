@@ -12,7 +12,9 @@ login.php
 logout.php
 main.php
 menu.html
+print.php
 qso.php
+qsoForm.php
 qsoHtmlTableHeader.php
 qsoTable.php
 search.php

@@ -5,11 +5,11 @@
     <tr class="<?php echo $i % 2 ? 'odd' : 'even' ?>">
         <td><?php echo e($qso['d']) ?></td>
         <td><?php echo e($qso['t']) ?></td>
-        <td><?php echo e($qso['t']) ?></td>
+        <td><?php echo e($qso['t_end']) ?></td>
         <td><?php echo e($qso['band']) ?></td>
         <td><?php echo e($qso['frequency']) ?></td>
         <td><?php echo e($qso['mode']) ?></td>
-        <td>100</td>
+        <td><?php echo e($qso['power']) ?></td>
         <td><?php echo e($qso['location']) ?></td>
         <td><?php echo e($qso['station']) ?></td>
         <td><?php echo e($qso['operator']) ?></td>

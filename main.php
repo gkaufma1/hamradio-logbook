@@ -5,6 +5,7 @@ require 'functions.php';
 requireLogin();
 
 if (($_GET['mode'] ?? '') === 'add') {
+    checkToken();
     addQso($_POST);
     redirect('main.php');
 }

@@ -59,14 +59,14 @@ check_php() {
 }
 
 create_database() {
-    local password_md5
+    local password_hash
     [ -z "$(sql -Ne "SHOW DATABASES LIKE '$DATABASE'")" ] || stop "a database named $DATABASE already exists."
     [ -z "$(sql -Ne "SELECT User FROM mysql.user WHERE User='$DB_USER' AND Host='localhost'")" ] \
         || stop "a database user named $DB_USER already exists."
 
     echo "Creating the database..."
     db_password=$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')
-    password_md5=$(printf %s "$password" | php -r 'echo md5(stream_get_contents(STDIN));')
+    password_hash=$(printf %s "$password" | php -r 'echo password_hash(stream_get_contents(STDIN), PASSWORD_DEFAULT);')
     sql -e "CREATE DATABASE $DATABASE"
     made_database=yes
     sql <<< "CREATE USER '$DB_USER'@'localhost' IDENTIFIED BY '$db_password';"
@@ -76,7 +76,7 @@ create_database() {
     grep -v '^INSERT INTO users' "$SOURCE/install/create_tables" | sql "$DATABASE"
     sql "$DATABASE" < "$SOURCE/install/countries.sql"
     sql "$DATABASE" < "$SOURCE/install/bands.sql"
-    sql "$DATABASE" <<< "INSERT INTO users (username, password) VALUES ('$username', '$password_md5');"
+    sql "$DATABASE" <<< "INSERT INTO users (username, password) VALUES ('$username', '$password_hash');"
 }
 
 # Copy the site and write the settings into its config.php.

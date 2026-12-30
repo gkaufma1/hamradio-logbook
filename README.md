@@ -11,6 +11,9 @@ by Michel Blankleder (CX6CAU), who wrote the original. It has been changed since
 - Pages that need a login no longer send their content to visitors who are not logged in.
 - Repeated page code moved into shared files, and unused files removed.
 - Database setup fixes: added the band frequency column and widened the mode column.
+- Contacts can be edited and deleted, and power and finish time are stored.
+- Added the statistics page and a page to print the log.
+- Passwords are stored with PHP's password_hash instead of plain MD5.
 - Added install scripts for Ubuntu, Debian, Raspberry Pi OS, Rocky Linux and relatives, and macOS.
 
 Use it on a private network, not on the public internet.
@@ -62,10 +65,9 @@ To do it by hand instead:
 
 6 - Configure config.php files according to your needs.
 
-TODO
-- Fix update on search edit edit.
-- Stats.
-- Clean unused stuff.
-- Finish the project.
+Upgrade
+-------
 
- 
+If your database was made before December 30, 2026, or with the original project's script, back it up,
+run install/upgrade.sql on it (the command is at the top of that file) and copy the new files over the old ones.
+Keep your own config.php settings.

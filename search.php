@@ -1,10 +1,21 @@
 <?php
-// Search page: find contacts by callsign and open one for editing.
+// Search page: find contacts by callsign, and change or delete them.
 
 require 'functions.php';
 requireLogin();
 
 $mode = $_GET['mode'] ?? '';
+
+if ($mode === 'update') {
+    checkToken();
+    updateQso($_POST['id'], $_POST);
+    redirect('search.php?mode=updated');
+}
+if ($mode === 'delete') {
+    checkToken();
+    deleteQso($_POST['id']);
+    redirect('search.php?mode=deleted');
+}
 
 include 'header.php';
 include 'menu.html';
@@ -21,15 +32,20 @@ if ($mode === 'search') {
     $qsos = searchQsos($_POST['callSignStr'] ?? '');
     if ($qsos) {
         printQsoTable($qsos, true);
+    } else {
+        echo '<p>The search did not find any callsign</p>';
     }
 } elseif (preg_match('/^edit_(\d+)$/', $mode, $match)) {
     $qso = getQso($match[1]);
     if ($qso) {
         include 'editForm.php';
+    } else {
+        echo '<p>That contact does not exist</p>';
     }
-} elseif ($mode === 'update') {
-    // TODO: save the changes made in editForm.php
-    echo 'update registro';
+} elseif ($mode === 'updated') {
+    echo '<p>The changes were saved</p>';
+} elseif ($mode === 'deleted') {
+    echo '<p>The contact was deleted</p>';
 }
 ?>
 </fieldset>

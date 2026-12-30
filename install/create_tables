@@ -4,9 +4,11 @@ CREATE TABLE `qso` (
   `operator` varchar(15) DEFAULT NULL,
   `location` varchar(30) DEFAULT NULL,
   `date_startTime` datetime DEFAULT NULL,
+  `date_endTime` datetime DEFAULT NULL,
   `mode` varchar(10) DEFAULT NULL,
   `band` varchar(10) DEFAULT NULL,
   `frequency` varchar(15) DEFAULT NULL,
+  `power` varchar(4) DEFAULT NULL,
   `rst_rx` varchar(5) DEFAULT '',
   `rst_tx` varchar(5) DEFAULT '',
   `qsl_snt` tinyint(1) DEFAULT NULL,
@@ -19,7 +21,7 @@ CREATE TABLE `qso` (
 CREATE TABLE `users` (
   `user_id` int(11) NOT NULL auto_increment,
   `username` varchar(11) NOT NULL default '',
-  `password` varchar(32) NOT NULL default '',
+  `password` varchar(255) NOT NULL default '',
   PRIMARY KEY  (`user_id`)
 ) ENGINE=MyISAM AUTO_INCREMENT=0 DEFAULT CHARSET=latin1;
 
@@ -39,5 +41,5 @@ CREATE TABLE `modes` (
 # need to add more modes
 INSERT INTO `modes` VALUES (1,'SSB'),(2,'AM'),(3,'FM'),(4,'CW'),(5,'EchoLink');
 
-# change the username and the password
+# change the username and the password (stored with a stronger hash at the first login)
 INSERT INTO users VALUES (NULL,'username',MD5('yourpassword') );
